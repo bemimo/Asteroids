@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTEROIDS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      border: 1px solid #333;
+    }
+    #ui {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+    #overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+    #overlay h1 {
+      font-size: 64px;
+      letter-spacing: 16px;
+      color: #fff;
+      text-shadow: 0 0 20px #fff, 0 0 40px #aaa;
+      margin-bottom: 20px;
+    }
+    #overlay p {
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: #aaa;
+      margin: 8px 0;
+      animation: blink 1.2s step-end infinite;
+    }
+    #overlay .controls {
+      margin-top: 32px;
+      font-size: 14px;
+      color: #666;
+      letter-spacing: 2px;
+      line-height: 2;
+      animation: none;
+      text-align: center;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    #hud {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 22px;
+      letter-spacing: 4px;
+      pointer-events: none;
+      user-select: none;
+    }
+    #lives-display {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    #game-over-text {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="hud">
+    <div id="score">0</div>
+    <div id="lives-display"></div>
+    <div id="level-display">LEVEL 1</div>
+  </div>
+
+  <div id="overlay">
+    <h1>ASTEROIDS</h1>
+    <p>PRESS ENTER TO START</p>
+    <div class="controls">
+      ROTATE: ← →  &nbsp;|&nbsp;  THRUST: ↑  &nbsp;|&nbsp;  FIRE: SPACE<br>
+      HYPERSPACE: H  &nbsp;|&nbsp;  PAUSE: P
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
